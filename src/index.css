@@ -1,0 +1,114 @@
+@import '@xyflow/react/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sc-bg: #f8fafc;
+  --sc-sidebar: #ffffff;
+  --sc-card: #f1f5f9;
+  --sc-border: #e2e8f0;
+  --sc-text: #0f172a;
+  --sc-muted: #64748b;
+}
+
+.dark {
+  --sc-bg: #0b0f19;
+  --sc-sidebar: #111827;
+  --sc-card: #1f2937;
+  --sc-border: #2a3446;
+  --sc-text: #f9fafb;
+  --sc-muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--sc-bg);
+  color: var(--sc-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* React Flow Overrides */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__controls {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  border: 1px solid var(--sc-border) !important;
+}
+
+.react-flow__controls-button {
+  background-color: var(--sc-sidebar) !important;
+  color: var(--sc-text) !important;
+  border-bottom: 1px solid var(--sc-border) !important;
+  fill: var(--sc-text) !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--sc-card) !important;
+}
+
+.react-flow__minimap {
+  background-color: var(--sc-sidebar) !important;
+  border: 1px solid var(--sc-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 9999px !important;
+  background: #6366f1 !important;
+  border: 2px solid var(--sc-sidebar) !important;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.35);
+  background: #06b6d4 !important;
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sc-edge-animated {
+  animation: dashdraw 1.4s linear infinite;
+}
