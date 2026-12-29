@@ -3,7 +3,7 @@ import { ReactFlowProvider } from '@xyflow/react';
 import { TopToolbar } from '@/components/editor/TopToolbar';
 import { LeftElementsSidebar } from '@/components/editor/LeftElementsSidebar';
 import { RightInspectorSidebar } from '@/components/editor/RightInspectorSidebar';
-import { DiagramCanvas } from '@/components/canvas/DiagramCanvas';
+import { DiagramCanvas } from '@/components/Canvas/DiagramCanvas';
 import { ExportModal } from '@/components/editor/ExportModal';
 import { useDiagramStore } from '@/store/useDiagramStore';
 
