@@ -73,8 +73,8 @@ export const ExportModal: React.FC<{
         format === 'png' && transparentBg
           ? 'transparent'
           : theme === 'dark'
-          ? '#0B0F19'
-          : '#F8FAFC';
+          ? '#000000'
+          : '#F4F4F5';
 
       if (format === 'png') {
         const dataUrl = await toPng(canvasRef.current!, {
@@ -85,13 +85,13 @@ export const ExportModal: React.FC<{
         downloadDataUrl(dataUrl, safeFilename('png'));
       } else if (format === 'svg') {
         const dataUrl = await toSvg(canvasRef.current!, {
-          backgroundColor: theme === 'dark' ? '#0B0F19' : '#F8FAFC',
+          backgroundColor: theme === 'dark' ? '#000000' : '#F4F4F5',
           filter: filterNode,
         });
         downloadDataUrl(dataUrl, safeFilename('svg'));
       } else if (format === 'pdf') {
         const dataUrl = await toPng(canvasRef.current!, {
-          backgroundColor: theme === 'dark' ? '#0B0F19' : '#F8FAFC',
+          backgroundColor: theme === 'dark' ? '#000000' : '#F4F4F5',
           pixelRatio: 2,
           filter: filterNode,
         });

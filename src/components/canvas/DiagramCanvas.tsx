@@ -338,7 +338,7 @@ export const DiagramCanvas: React.FC<{
             variant={BackgroundVariant.Dots}
             gap={20}
             size={1.2}
-            color={theme === 'dark' ? '#263147' : '#cbd5e1'}
+            color={theme === 'dark' ? '#262626' : '#a1a1aa'}
           />
         )}
         <Controls position="bottom-left" />
@@ -349,7 +349,7 @@ export const DiagramCanvas: React.FC<{
               const data = n.data as { borderColor?: string } | undefined;
               return data?.borderColor || '#6366F1';
             }}
-            maskColor={theme === 'dark' ? 'rgba(11, 15, 25, 0.7)' : 'rgba(241, 245, 249, 0.7)'}
+            maskColor={theme === 'dark' ? 'rgba(0, 0, 0, 0.78)' : 'rgba(244, 244, 245, 0.72)'}
           />
         )}
       </ReactFlow>

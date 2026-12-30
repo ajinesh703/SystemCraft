@@ -5,21 +5,21 @@
 @tailwind utilities;
 
 :root {
-  --sc-bg: #f8fafc;
+  --sc-bg: #f4f4f5;
   --sc-sidebar: #ffffff;
-  --sc-card: #f1f5f9;
-  --sc-border: #e2e8f0;
-  --sc-text: #0f172a;
-  --sc-muted: #64748b;
+  --sc-card: #f4f4f5;
+  --sc-border: #18181b;
+  --sc-text: #09090b;
+  --sc-muted: #52525b;
 }
 
 .dark {
-  --sc-bg: #0b0f19;
-  --sc-sidebar: #111827;
-  --sc-card: #1f2937;
-  --sc-border: #2a3446;
-  --sc-text: #f9fafb;
-  --sc-muted: #9ca3af;
+  --sc-bg: #000000;
+  --sc-sidebar: #0a0a0a;
+  --sc-card: #141414;
+  --sc-border: #262626;
+  --sc-text: #fafafa;
+  --sc-muted: #a3a3a3;
 }
 
 * {

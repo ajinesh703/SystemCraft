@@ -7,9 +7,24 @@ import { StickyNote } from 'lucide-react';
 
 export const SystemNodeComponent: React.FC<NodeProps<SystemNode>> = ({ data, selected }) => {
   const symbolOnlyMode = useDiagramStore((s) => s.symbolOnlyMode);
+  const theme = useDiagramStore((s) => s.theme);
   const showLabel = data.showLabel !== undefined ? data.showLabel : !symbolOnlyMode;
   const showDescription =
     data.showDescription !== undefined ? data.showDescription : !symbolOnlyMode;
+
+  const isLight = theme === 'light';
+  const defaultDarkBlues = new Set(['#1E293B', '#0F172A', '#172554', '#1E1B4B', '#083344', '#082F49']);
+  const nodeBg = isLight
+    ? '#FFFFFF'
+    : defaultDarkBlues.has(data.bgColor)
+    ? '#111111'
+    : data.bgColor || '#111111';
+  const nodeBorder = selected
+    ? '#06B6D4'
+    : isLight
+    ? '#18181B'
+    : data.borderColor || '#6366F1';
+  const nodeTextColor = isLight ? '#09090B' : data.fontColor || '#FAFAFA';
 
   if (!showLabel) {
     return (
@@ -17,12 +32,14 @@ export const SystemNodeComponent: React.FC<NodeProps<SystemNode>> = ({ data, sel
         title={data.label}
         className="relative w-full h-full min-w-[76px] min-h-[68px] px-2 py-1.5 flex flex-col items-center justify-center gap-1 transition-shadow"
         style={{
-          backgroundColor: data.bgColor || '#1E293B',
-          border: `1.5px solid ${selected ? '#06B6D4' : data.borderColor || '#6366F1'}`,
+          backgroundColor: nodeBg,
+          border: `1.5px solid ${nodeBorder}`,
           borderRadius: `${data.borderRadius ?? 12}px`,
           boxShadow: selected
-            ? '0 0 0 2px rgba(6, 182, 212, 0.35), 0 8px 20px rgba(0, 0, 0, 0.35)'
-            : '0 4px 12px rgba(0, 0, 0, 0.25)',
+            ? '0 0 0 2px rgba(6, 182, 212, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25)'
+            : isLight
+            ? '0 2px 8px rgba(0, 0, 0, 0.08)'
+            : '0 4px 12px rgba(0, 0, 0, 0.45)',
         }}
       >
         <NodeResizer
@@ -53,7 +70,7 @@ export const SystemNodeComponent: React.FC<NodeProps<SystemNode>> = ({ data, sel
 
         <div
           className="text-[10px] font-medium leading-tight text-center truncate w-full px-0.5"
-          style={{ color: data.fontColor || '#F9FAFB' }}
+          style={{ color: nodeTextColor }}
         >
           {data.label}
         </div>
@@ -74,12 +91,14 @@ export const SystemNodeComponent: React.FC<NodeProps<SystemNode>> = ({ data, sel
     <div
       className="relative w-full h-full min-w-[165px] min-h-[64px] px-3 py-2.5 flex items-center gap-2.5 transition-shadow"
       style={{
-        backgroundColor: data.bgColor || '#1E293B',
-        border: `1.5px solid ${selected ? '#06B6D4' : data.borderColor || '#6366F1'}`,
+        backgroundColor: nodeBg,
+        border: `1.5px solid ${nodeBorder}`,
         borderRadius: `${data.borderRadius ?? 10}px`,
         boxShadow: selected
-          ? '0 0 0 2px rgba(6, 182, 212, 0.3), 0 8px 20px rgba(0, 0, 0, 0.35)'
-          : '0 4px 12px rgba(0, 0, 0, 0.25)',
+          ? '0 0 0 2px rgba(6, 182, 212, 0.3), 0 8px 20px rgba(0, 0, 0, 0.25)'
+          : isLight
+          ? '0 2px 8px rgba(0, 0, 0, 0.08)'
+          : '0 4px 12px rgba(0, 0, 0, 0.45)',
       }}
     >
       <NodeResizer
@@ -115,13 +134,13 @@ export const SystemNodeComponent: React.FC<NodeProps<SystemNode>> = ({ data, sel
           className="font-semibold leading-tight truncate"
           style={{
             fontSize: `${data.fontSize ?? 13}px`,
-            color: data.fontColor || '#F9FAFB',
+            color: nodeTextColor,
           }}
         >
           {data.label}
         </div>
         {showDescription && data.description && (
-          <div className="text-[10px] text-slate-400 truncate mt-0.5 leading-tight">
+          <div className="text-[10px] text-[var(--sc-muted)] truncate mt-0.5 leading-tight">
             {data.description}
           </div>
         )}
