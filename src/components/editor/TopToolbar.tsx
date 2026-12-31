@@ -93,7 +93,7 @@ export const TopToolbar: React.FC<{
           className="flex items-center gap-2 pr-2 border-r border-[var(--sc-border)] hover:opacity-85 transition-opacity"
           title="Back to SystemCraft Home"
         >
-          <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+          <div className="w-7 h-7 rounded-lg bg-[#c6ae79] flex items-center justify-center text-[#09090b] font-bold text-xs shadow-sm">
             SC
           </div>
           <span className="font-semibold text-sm tracking-tight hidden sm:inline">

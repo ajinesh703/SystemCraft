@@ -90,14 +90,14 @@ body,
   width: 8px !important;
   height: 8px !important;
   border-radius: 9999px !important;
-  background: #6366f1 !important;
+  background: #c6ae79 !important;
   border: 2px solid var(--sc-sidebar) !important;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .react-flow__handle:hover {
   transform: scale(1.35);
-  background: #06b6d4 !important;
+  background: #e5d4ab !important;
 }
 
 @keyframes dashdraw {

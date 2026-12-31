@@ -25,7 +25,7 @@ export const SiteHeader: React.FC = () => {
           onClick={() => setCurrentPage('landing')}
           className="flex items-center gap-2.5 font-semibold text-sm tracking-tight"
         >
-          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-[#c6ae79] flex items-center justify-center text-[#09090b] font-bold text-xs shadow-sm">
             SC
           </div>
           <div className="text-left">

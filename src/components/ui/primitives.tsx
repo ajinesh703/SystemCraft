@@ -12,7 +12,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       default:
         'bg-[var(--sc-card)] text-[var(--sc-text)] border border-[var(--sc-border)] hover:border-indigo-500/50 hover:bg-indigo-500/10',
       primary:
-        'bg-indigo-600 text-white hover:bg-indigo-500 border border-indigo-500 shadow-sm',
+        'bg-[#c6ae79] text-[#09090b] hover:bg-[#d6c192] border border-[#c6ae79] shadow-sm font-semibold',
       secondary:
         'bg-cyan-600/15 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-600/25',
       ghost:

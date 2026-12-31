@@ -48,7 +48,7 @@ interface EdgeStylePreset extends Record<string, unknown> {
 export const CONNECTION_DEFAULTS: Record<ConnectionType, EdgeStylePreset> = {
   'solid-arrow': {
     connectionType: 'solid-arrow',
-    color: '#6366F1',
+    color: '#c6ae79',
     thickness: 2,
     lineStyle: 'solid',
     direction: 'forward',

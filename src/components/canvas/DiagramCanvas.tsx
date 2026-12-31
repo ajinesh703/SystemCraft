@@ -373,7 +373,7 @@ export const DiagramCanvas: React.FC<{
               onClick={() => setDrawTool(tool.id)}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 drawTool === tool.id
-                  ? 'bg-indigo-600 text-white shadow-sm'
+                  ? 'bg-[#c6ae79] text-[#09090b] shadow-sm'
                   : 'text-[var(--sc-muted)] hover:text-[var(--sc-text)] hover:bg-[var(--sc-card)]'
               }`}
             >
@@ -435,7 +435,7 @@ export const DiagramCanvas: React.FC<{
               onClick={() => setActiveConnectionType(ct.id)}
               className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors ${
                 activeConnectionType === ct.id
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-[#c6ae79] text-[#09090b]'
                   : 'text-[var(--sc-muted)] hover:text-[var(--sc-text)] hover:bg-[var(--sc-card)]'
               }`}
             >
